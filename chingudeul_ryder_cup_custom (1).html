@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>친구들 라이더 컵 | Tournament HQ</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5f7;--panel:#fff;--panel2:#f5f5f7;--line:#e5e5ea;--text:#1d1d1f;--muted:#6e6e73;--green:#24734b;--red:#d83b42;--blue:#0071e3;--gold:#9a6a16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","San Francisco","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:auto;padding:38px 24px 64px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:38px}.brand{display:flex;gap:13px;align-items:center}.mark{width:48px;height:48px;border-radius:14px;background:#1d1d1f;color:white;display:grid;place-items:center;font-size:17px;font-weight:750;letter-spacing:-.06em}.eyebrow{font-size:12px;letter-spacing:.045em;color:var(--muted);font-weight:650}.brand h1{font-size:22px;margin:0;letter-spacing:-.045em}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid transparent;background:#e8e8ed;color:var(--text);border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;transition:background .18s,transform .18s}button:hover{background:#dedee4}button:active{transform:scale(.98)}button.primary{background:#0071e3;color:white}button.primary:hover{background:#0064cb}button.ghost{background:transparent;color:#0071e3}button.danger{color:var(--red)}button:focus-visible{outline:3px solid #80baff;outline-offset:2px}
+.hero{background:white;border-radius:30px;padding:36px 40px 30px;margin-bottom:14px;box-shadow:0 3px 18px #00000005}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.055em;margin:8px 0 10px;font-weight:750}.hero p{color:var(--muted);margin:0;font-size:17px}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:30px}.team-score{background:#fff4f4;border-radius:22px;padding:22px 24px;text-align:center}.team-score.right{background:#eff6ff;text-align:center}.team-name{font-size:15px;font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere}.team-points{font-size:clamp(48px,8vw,84px);font-weight:750;letter-spacing:-.075em;line-height:1.12;font-variant-numeric:tabular-nums}.red{color:var(--red)}.blue{color:var(--blue)}.versus{font-size:13px;color:#86868b;font-weight:650}.progress{height:7px;border-radius:20px;background:#e8e8ed;overflow:hidden;display:flex;margin-top:24px}.progress span:first-child{background:var(--red)}.progress span:last-child{background:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 32px}.stat{padding:19px 22px;background:white;border-radius:20px}.stat small{color:var(--muted);display:block;font-weight:550}.stat strong{font-size:29px;letter-spacing:-.045em;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;overflow:auto;padding:5px;background:#e8e8ed;border-radius:15px;margin-bottom:30px;scrollbar-width:none}.tab{flex:1;white-space:nowrap;background:transparent;color:#626267;border:0;padding:11px 15px}.tab.active{background:white;color:var(--text);box-shadow:0 2px 5px #00000012}
+.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 20px}.section-head h2{margin:0;font-size:30px;letter-spacing:-.045em;line-height:1.2}.section-head p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:white;border-radius:22px;padding:24px;box-shadow:0 2px 12px #00000003}.card h3{margin:0 0 14px;font-size:19px;letter-spacing:-.025em}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:10px 0 6px}input,select{width:100%;background:#f5f5f7;border:1px solid #e5e5ea;color:var(--text);padding:12px;border-radius:11px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #0071e3;outline-offset:1px}.row{display:flex;gap:12px;align-items:center}.row>*{flex:1;min-width:0}.player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player{display:grid;grid-template-columns:1fr 125px;gap:8px;align-items:center;padding:8px;background:#f5f5f7;border-radius:14px}.player input,.player select{padding:10px;background:white}.pill{display:inline-block;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;background:#edf5ef;color:var(--green)}
+.match{background:#f5f5f7;border-radius:16px;padding:16px;margin-top:10px}.match-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.match-title{font-weight:700}.match-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.match-fields select{background:white}.result-row{display:flex;gap:7px;margin-top:14px}.result-row button{flex:1;font-size:13px;padding:11px 5px;background:white;border:1px solid #e5e5ea}.result-row button.selected{outline:2px solid currentColor;outline-offset:-2px}.result-row .win-red{color:var(--red)}.result-row .win-blue{color:var(--blue)}.result-row .half{color:var(--gold)}
+.session{margin-bottom:18px}.session-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.session-title h3{margin:0}.points-tag{font-size:12px;color:var(--green);font-weight:700}
+.event-row{display:grid;grid-template-columns:1.5fr 1fr 110px auto;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}.event-row:last-child{border:0}
+.notice{background:#edf0f4;padding:16px 20px;border-radius:16px;color:#515158;font-size:13px;margin:16px 0}.empty{color:var(--muted);padding:20px;text-align:center;border:1px dashed #d2d2d7;border-radius:14px}footer{margin-top:36px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:720px){.wrap{padding:22px 16px 40px}.top{align-items:flex-start;flex-direction:column;margin-bottom:20px}.top-actions button{padding:8px 12px}.hero{padding:24px 18px;border-radius:24px}.hero p{font-size:14px}.scoreboard{gap:8px;margin-top:22px}.team-score{padding:16px 8px;border-radius:16px}.team-name{font-size:13px}.stats{gap:7px;margin-bottom:22px}.stat{padding:12px 10px;border-radius:15px}.stat small{font-size:11px}.stat strong{font-size:22px}.grid,.player-list{grid-template-columns:1fr}.card{padding:18px}.section-head h2{font-size:25px}.event-row{grid-template-columns:1fr 1fr}.event-row>*:first-child{grid-column:1/-1}.tabs{margin-bottom:24px}.tab{padding:10px 12px}.match-fields{gap:8px}.match{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Liquid Glass-inspired translucent navigation and controls */
+body{background:radial-gradient(ellipse at 8% 0%,#e1eee8 0,transparent 40%),radial-gradient(ellipse at 95% 20%,#e1ebfa 0,transparent 42%),#f5f5f7;background-attachment:fixed}
+.top{position:relative}
+.tabs{position:sticky;top:12px;z-index:20;background:rgba(245,245,247,.66);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 8px 30px #26384c12,inset 0 1px 1px #fff;border-radius:24px;padding:6px}
+.tab{border-radius:19px}
+.tab.active{background:linear-gradient(145deg,#ffffffee,#ffffff80);box-shadow:0 3px 9px #29394b15,inset 0 1px 1px white;border:1px solid #ffffffb0}
+.hero{background:linear-gradient(145deg,#ffffffeb,#ffffffa6);border:1px solid #ffffffdc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px #29394b0a,inset 0 1px 0 white}
+.team-score{background:linear-gradient(145deg,#fff0f0e8,#fbd9df65);border:1px solid #ffffffd9;box-shadow:inset 0 1px 1px white}
+.team-score.right{background:linear-gradient(145deg,#f0f7ffed,#cfe3ff70)}
+button.ghost{background:#ffffff65;border:1px solid #ffffffd9;border-radius:999px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 3px 12px #29394b09,inset 0 1px 0 white}
+.mark{background:linear-gradient(145deg,#466d58,#193b2a);box-shadow:inset 0 1px 1px #ffffff60,0 4px 12px #193b2a25}
+.brand h1{letter-spacing:-.055em}
+@media(max-width:720px){.tabs{top:8px;border-radius:20px}}
+@media(prefers-reduced-transparency:reduce){.tabs,.hero,button.ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+ .score-scroll{overflow-x:auto;margin-top:16px}.hole-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}.hole-table th,.hole-table td{padding:5px;text-align:center;border-bottom:1px solid var(--line)}.hole-table th:first-child{text-align:left;min-width:105px}.hole-table input{width:43px;padding:8px 2px;text-align:center;appearance:textfield}.hole-table input::-webkit-inner-spin-button{appearance:none}.hole-table .red{background:#fff0f0}.hole-table .blue{background:#eaf3ff}.live-status{font-weight:700;font-size:15px}.projection{margin:14px 0;padding:22px;background:#ffffffa8;border:1px solid white;border-radius:22px}.projection strong{font-size:32px;letter-spacing:-.04em}.live-line{padding:10px 0;border-bottom:1px solid var(--line)}.match{margin-bottom:16px}.match summary{cursor:pointer;font-weight:650;margin-top:12px}.hole-table th{font-weight:600}.projection .row{text-align:center}.config-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}#sessionConfig{margin-bottom:22px}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">RC</div><div><div class="eyebrow">Tournament HQ</div><h1>친구들 라이더 컵</h1></div></div>
+    <div class="top-actions">
+      <button class="ghost" id="exportBtn">Export backup</button>
+      <button class="ghost" id="resetBtn">Reset scores</button>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">The tournament</div>
+    <h2>12 players. 2 teams. One cup.</h2>
+    <p>Custom sessions · Live scoring · One trophy.</p>
+    <div class="scoreboard">
+      <div class="team-score"><div class="team-name red" id="redNameLabel">Team Red</div><div class="team-points red" id="redScore">0</div></div>
+      <div class="versus">VS</div>
+      <div class="team-score right"><div class="team-name blue" id="blueNameLabel">Team Blue</div><div class="team-points blue" id="blueScore">0</div></div>
+    </div>
+    <div class="progress"><span id="redBar" style="width:0%"></span><span id="blueBar" style="width:0%"></span></div>
+    <div class="small" style="margin-top:8px" id="scoreCaption">15 match points available · Halved matches earn 0.5 each</div>
+  </section>
+  <section class="projection"><div class="eyebrow">Live projection · if current leads hold</div><div class="row"><div class="red"><strong id="projectRed">0</strong><div id="projectRedName">Red</div></div><div class="blue"><strong id="projectBlue">0</strong><div id="projectBlueName">Blue</div></div></div><div class="small" id="projectNote"></div></section><div class="stats">
+    <div class="stat"><small>Matches decided</small><strong id="decided">0 / 15</strong></div>
+    <div class="stat"><small>Points remaining</small><strong id="remaining">15</strong></div>
+    <div class="stat"><small>Players confirmed</small><strong id="confirmed">10 / 12</strong></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="roster">Roster & teams</button>
+    <button class="tab" data-tab="matches">Match tracker</button>
+    <button class="tab" data-tab="formats">Formats & rules</button>
+    <button class="tab" data-tab="events">Side events</button>
+  </nav>
+
+  <section class="panel active" id="dashboard">
+    <div class="section-head"><div><h2>Competition overview</h2><p>Scores, sessions and team standings.</p></div></div>
+    <div class="grid">
+      <div class="card"><h3>Session breakdown</h3><div id="sessionSummary"></div></div>
+      <div class="card"><h3>Team setup</h3><p class="muted">Assign all 12 players to a side in the Roster tab. Matchups can then be set in Match tracker.</p><div class="row"><div><div class="small">TEAM RED</div><strong id="redCount">0 players</strong></div><div><div class="small">TEAM BLUE</div><strong id="blueCount">0 players</strong></div></div></div>
+    </div>
+    <div class="notice">Captain's tip: submit pairings before each session, then reveal them together. The singles matches on the final nine are worth six crucial points.</div>
+    <div class="card" style="margin-bottom:14px"><h3>Matches in play</h3><div id="liveMatches"></div></div><div class="card"><h3>Recent results</h3><div id="recentResults" class="muted">No matches have been scored yet.</div></div>
+  </section>
+
+  <section class="panel" id="roster">
+    <div class="section-head"><div><h2>Player roster</h2><p>Edit names, fill the two open spots, and assign teams.</p></div><button class="primary" id="saveRoster">Save roster</button></div>
+    <div class="row" style="margin-bottom:12px">
+      <div><label for="redTeamName">Team Red name</label><input id="redTeamName" value="Team Red" /></div>
+      <div><label for="blueTeamName">Team Blue name</label><input id="blueTeamName" value="Team Blue" /></div>
+    </div>
+    <div class="card"><div class="player-list" id="rosterList"></div><div class="small" style="margin-top:10px">Each team should have six players. TBD slots count as open until renamed.</div></div>
+  </section>
+
+  <section class="panel" id="matches">
+    <div class="section-head"><div><h2>Match tracker</h2><p>Choose players and enter strokes hole by hole.</p></div></div>
+    <div class="notice">Each match is worth 1 point. Live leads are projected only. Official points are awarded when a lead is insurmountable or all nine holes are scored.</div>
+    <div class="card" id="sessionConfig"></div><div id="matchSessions"></div>
+  </section>
+
+  <section class="panel" id="formats"><div class="section-head"><div><h2>Formats & rules</h2><p>Current tournament configuration.</p></div></div><div class="grid" id="dynamicRules"></div><div id="schedule" hidden></div></section>
+  <section class="panel" id="events">
+    <div class="section-head"><div><h2>Side events & bonus points</h2><p>Track closest to pin, longest drive, putting contests, and more.</p></div></div>
+    <div class="notice">Side-event points are bonus points and are tracked separately from the official match points. Set the point value when adding an event.</div>
+    <div class="card">
+      <div class="row"><div><label for="eventName">Event name</label><input id="eventName" placeholder="e.g. Closest to the pin — Hole 7"></div><div><label for="eventPoints">Points</label><input id="eventPoints" type="number" min="0" step="0.5" value="0.5"></div></div>
+      <div class="row"><div><label for="eventWinner">Winning side</label><select id="eventWinner"><option value="red">Team Red</option><option value="blue">Team Blue</option></select></div><div style="align-self:end"><button class="primary" id="addEvent" style="width:100%">Add event result</button></div></div>
+      <div id="eventList" style="margin-top:14px"></div>
+    </div>
+  </section>
+  <footer>친구들 라이더 컵 · Built for the group chat, the scorecard, and the bragging rights.</footer>
+</div>
+<script>
+const defaultPlayers=["Brandon Yoon","James Yoon","Yirae Choi","Sam Choi","Daniel Kwon","Jun Lee","AJK","Justin Shon","Evan McFarren","Jason Lee","TBD — Player 11","TBD — Player 12"];
+let sessionDefs=[
+ {id:"fourball",title:"Session 1 · Fourball",holes:"Holes 1–9",format:"2v2 Best Ball",count:3},
+ {id:"foursomes",title:"Session 2 · Alternate Shot",holes:"Holes 10–18",format:"2v2 Foursomes",count:3},
+ {id:"scramble",title:"Session 3 · Scramble",holes:"Holes 19–27",format:"2v2 Scramble",count:3},
+ {id:"singles",title:"Session 4 · Singles",holes:"Holes 28–36",format:"1v1 Match Play",count:6}
+];
+const blankMatch=(session,index)=>({id:session.id+"-"+index,a1:"",a2:session.id==="singles"?"":"",b1:"",b2:session.id==="singles"?"":"",result:""});
+function initialState(){let matches={};sessionDefs.forEach(s=>matches[s.id]=Array.from({length:s.count},(_,i)=>blankMatch(s,i+1)));return {players:defaultPlayers.map((name,i)=>({name,team:""})),redName:"Team Red",blueName:"Team Blue",matches,events:[]};}
+sessionDefs.forEach((s,i)=>Object.assign(s,{type:s.id,size:i===3?1:2,n:9,weight:1}));
+let state;
+try{state=JSON.parse(localStorage.getItem("friendsRyderCupV1"))||initialState()}catch(e){state=initialState()}
+if(state.sessions)sessionDefs=state.sessions;else state.sessions=sessionDefs;
+function save(){state.sessions=sessionDefs;sessionDefs.forEach(s=>s.holes="Holes "+holeStart(s)+"–"+(holeStart(s)+s.n-1));localStorage.setItem("friendsRyderCupV1",JSON.stringify(state));renderAll()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function totalPoints(){return sessionDefs.reduce((a,s)=>a+s.count*s.weight,0)}
+function points(){let red=0,blue=0,decided=0,earned=0;for(const s of sessionDefs)for(const m of state.matches[s.id])if(m.result){decided++;earned+=s.weight;if(m.result==="red")red+=s.weight;else if(m.result==="blue")blue+=s.weight;else{red+=s.weight/2;blue+=s.weight/2}}let bonusRed=0,bonusBlue=0;state.events.forEach(e=>{if(e.team==="red")bonusRed+=e.points;else bonusBlue+=e.points});return {red,blue,decided,remaining:totalPoints()-earned,bonusRed,bonusBlue}}
+function matchCount(){return sessionDefs.reduce((a,s)=>a+s.count,0)}
+function holeStart(s){return 1+sessionDefs.slice(0,sessionDefs.indexOf(s)).reduce((a,t)=>a+t.n,0)}
+function scoreKeys(s){return ['a','b'].flatMap(side=>Array.from({length:s.type==='fourball'?s.size:1},(_,i)=>side+(i+1)))}
+function playerOptions(selected){return '<option value="">— Select player —</option>'+state.players.map((p,i)=>`<option value="${i}" ${String(i)===String(selected)?"selected":""}>${esc(p.name)}</option>`).join("")}
+function renderScore(){let p=points(),r=p.red,b=p.blue,total=r+b;document.getElementById("redScore").textContent=Number(r.toFixed(1));document.getElementById("blueScore").textContent=Number(b.toFixed(1));document.getElementById("redNameLabel").textContent=state.redName;document.getElementById("blueNameLabel").textContent=state.blueName;document.getElementById("redBar").style.width=(r/(totalPoints()||1)*100)+"%";document.getElementById("blueBar").style.width=(b/(totalPoints()||1)*100)+"%";document.getElementById("decided").textContent=p.decided+" / "+matchCount();document.getElementById("remaining").textContent=p.remaining;document.getElementById("confirmed").textContent=state.players.filter(x=>x.name.trim()&&!x.name.startsWith("TBD")).length+" / 12";document.getElementById("scoreCaption").textContent=`${p.remaining} official match points remaining · Bonus events: ${p.bonusRed}–${p.bonusBlue}`;document.getElementById("redCount").textContent=state.players.filter(x=>x.team==="red").length+" players";document.getElementById("blueCount").textContent=state.players.filter(x=>x.team==="blue").length+" players"}
+function renderRoster(){document.getElementById("redTeamName").value=state.redName;document.getElementById("blueTeamName").value=state.blueName;document.getElementById("rosterList").innerHTML=state.players.map((p,i)=>`<div class="player"><input aria-label="Player ${i+1}" data-player-name="${i}" value="${esc(p.name)}"><select aria-label="Team for ${esc(p.name)}" data-player-team="${i}"><option value="">Unassigned</option><option value="red" ${p.team==="red"?"selected":""}>Team Red</option><option value="blue" ${p.team==="blue"?"selected":""}>Team Blue</option></select></div>`).join("")}
+function matchInfo(m,sid){
+ const s=sessionDefs.find(t=>t.id===sid),keys=scoreKeys(s);let lead=0,played=0,final='',margin='',outcomes=[];
+ for(let h=0;h<s.n;h++){let row=(m.scores||[])[h]||{};let valid=keys.every(k=>Number.isInteger(Number(row[k]))&&Number(row[k])>0);if(!valid){outcomes.push('');continue}let a=Math.min(...keys.filter(k=>k[0]==='a').map(k=>+row[k])),b=Math.min(...keys.filter(k=>k[0]==='b').map(k=>+row[k]));let w=a<b?1:a>b?-1:0;outcomes.push(w>0?'red':w<0?'blue':'half');if(final||played!==h)continue;played++;lead+=w;if(Math.abs(lead)>s.n-played||played===s.n){final=lead>0?'red':lead<0?'blue':'half';margin=lead?(s.n-played?Math.abs(lead)+'&'+(s.n-played):Math.abs(lead)+' UP'):''}}
+ return {lead,played,final,margin,outcomes};}
+function syncResults(){for(const [sid,arr] of Object.entries(state.matches))for(const m of arr){if(m.scores)m.result=matchInfo(m,sid).final;}}
+function statusText(m,sid){let x=matchInfo(m,sid);if(m.result)return m.result==='half'?'Halved':(m.result==='red'?state.redName:state.blueName)+' wins'+(x.margin?' '+x.margin:'');return !x.played?'Not started':x.lead===0?'All Square':(x.lead>0?state.redName:state.blueName)+' '+Math.abs(x.lead)+' UP';}
+function renderMatches(){let html='';sessionDefs.forEach((s,si)=>{html+=`<div class="session"><div class="session-title"><div><h3>${esc(s.title)}</h3><div class="small">${s.holes} · ${s.format}</div></div><div class="points-tag">${s.count*s.weight} POINTS</div></div>`;state.matches[s.id].forEach((m,i)=>{let singles=s.size===1,four=s.type==='fourball',x=matchInfo(m,s.id);let keys=scoreKeys(s);let color=m.result==='red'||(!m.result&&x.lead>0)?'red':m.result==='blue'||(!m.result&&x.lead<0)?'blue':'';html+=`<div class="match"><div class="match-top"><div class="match-title">Match ${i+1} <span class="small">· ${x.played}/${s.n} holes</span></div><span class="live-status ${color}">${esc(statusText(m,s.id))}</span></div><div class="match-fields">${['a','b'].map((side,j)=>`<div><label>${esc(j?state.blueName:state.redName)}</label>${Array.from({length:s.size},(_,j)=>`<select style="margin-top:7px" data-match="${s.id}:${i}:${side}${j+1}">${playerOptions(m[side+(j+1)]??'')}</select>`).join('')}</div>`).join('')}</div><div class="score-scroll"><table class="hole-table"><thead><tr><th>Hole</th>${Array.from({length:s.n},(_,h)=>`<th>${holeStart(s)+h}</th>`).join('')}</tr></thead><tbody>${keys.map(k=>{let red=k[0]==='a',name=(four||singles)?(m[k]!=null&&m[k]!==''&&state.players[+m[k]]?state.players[+m[k]].name:(red?'Red':'Blue')+' '+(four?k[1]:'')):(red?state.redName:state.blueName);return `<tr><th class="${red?'red':'blue'}">${esc(name)}</th>${Array.from({length:s.n},(_,h)=>`<td><input type="number" min="1" step="1" inputmode="numeric" aria-label="${esc(name)} hole ${holeStart(s)+h}" data-hole="${s.id}:${i}:${h}:${k}" value="${esc((m.scores||[])[h]?.[k]||'')}"></td>`).join('')}</tr>`}).join('')}<tr><th>Hole winner</th>${x.outcomes.map(w=>`<td class="${w}">${w==='red'?'R':w==='blue'?'B':w==='half'?'—':''}</td>`).join('')}</tr></tbody></table></div><div class="small" style="margin-top:8px">${m.result?'Final · official points awarded':'Enter gross strokes for each hole · points awarded when match is decided'}</div></div>`});html+='</div>'});document.getElementById('matchSessions').innerHTML=html;
+ document.querySelectorAll('[data-match]').forEach(el=>el.onchange=()=>{let [sid,i,k]=el.dataset.match.split(':');state.matches[sid][+i][k]=el.value;save()});
+ document.querySelectorAll('[data-hole]').forEach(el=>el.onchange=()=>{let [sid,i,h,k]=el.dataset.hole.split(':');let m=state.matches[sid][+i];if(!m.scores)m.scores=[];if(!m.scores[+h])m.scores[+h]={};let v=Number(el.value);m.scores[+h][k]=Number.isInteger(v)&&v>0?v:'';syncResults();let next=el.dataset.hole;save();let replacement=document.querySelector('[data-hole="'+next+'"]');if(replacement&&document.activeElement===document.body)replacement.focus();});}
+function renderProjection(){let p=points(),r=p.red,b=p.blue,live=0,rows=[];for(const s of sessionDefs)state.matches[s.id].forEach((m,i)=>{let x=matchInfo(m,s.id);if(!m.result&&x.played){live++;r+=s.weight*(x.lead>0?1:x.lead===0?.5:0);b+=s.weight*(x.lead<0?1:x.lead===0?.5:0);rows.push(`<div class="live-line"><strong>${esc(s.title)} · Match ${i+1}</strong><div class="${x.lead>0?'red':x.lead<0?'blue':'small'}">${esc(statusText(m,s.id))} · ${x.played}/${s.n} holes</div></div>`)}});document.getElementById('projectRed').textContent=r;document.getElementById('projectBlue').textContent=b;document.getElementById('projectRedName').textContent=state.redName;document.getElementById('projectBlueName').textContent=state.blueName;document.getElementById('projectNote').textContent=`Official points + current leads · ${live} live matches · ${matchCount()-p.decided-live} not started · more than ${totalPoints()/2} points to win`;document.getElementById('liveMatches').innerHTML=rows.join('')||'<div class="muted">No matches in play yet.</div>';}
+function renderDashboard(){let p=points();document.getElementById("sessionSummary").innerHTML=sessionDefs.map(s=>{let arr=state.matches[s.id],done=arr.filter(m=>m.result).length;return `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row"><strong>${esc(s.title)}</strong><span class="small" style="text-align:right">${done}/${s.count} decided</span></div><div class="small">${s.holes} · ${s.format}</div></div>`}).join("");let recent=Object.entries(state.matches).flatMap(([sid,arr])=>arr.map((m,i)=>({sid,m,i}))).filter(x=>x.m.result);document.getElementById("recentResults").innerHTML=recent.length?recent.slice(-6).reverse().map(x=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><strong>${esc(sessionDefs.find(s=>s.id===x.sid).title)}</strong> · Match ${x.i+1}<div class="small">${x.m.result==="half"?"Match halved":x.m.result==="red"?state.redName+" won":state.blueName+" won"}</div></div>`).join(""):"No matches have been scored yet."}
+function renderEvents(){document.getElementById("eventList").innerHTML=state.events.length?state.events.map((e,i)=>`<div class="event-row"><div><strong>${esc(e.name)}</strong><div class="small">${e.team==="red"?esc(state.redName):esc(state.blueName)} won</div></div><div class="small">Bonus points</div><strong>${e.points}</strong><button class="danger" data-delete-event="${i}">Remove</button></div>`).join(""):'<div class="empty">No side events added yet.</div>';document.querySelectorAll("[data-delete-event]").forEach(b=>b.addEventListener("click",()=>{state.events.splice(+b.dataset.deleteEvent,1);save()}))}
+function renderConfig(){
+const types={fourball:"Fourball / Best Ball",foursomes:"Alternate Shot",scramble:"Scramble",singles:"Singles"};
+document.getElementById('sessionConfig').innerHTML='<h3>Configure tournament</h3><p class="small">Change sessions before or during play. Structural changes to scored sessions require confirmation.</p>'+sessionDefs.map((s,i)=>`<div class="match"><div class="row"><input aria-label="Session name" id="sn${i}" value="${esc(s.title)}"><button data-remove="${i}">Remove</button></div><div class="config-grid"><div><label>Format</label><select id="st${i}">${Object.entries(types).map(([k,v])=>`<option value="${k}" ${s.type===k?'selected':''}>${v}</option>`).join('')}</select></div><div><label>Players per side</label><select id="ss${i}">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${s.size===n?'selected':''}>${n}v${n}</option>`).join('')}</select></div><div><label>Matches</label><input id="sc${i}" type="number" min="1" max="12" value="${s.count}"></div><div><label>Holes</label><input id="sh${i}" type="number" min="1" max="18" value="${s.n}"></div><div><label>Points per match</label><input id="sw${i}" type="number" min="0.5" step="0.5" value="${s.weight}"></div></div><button class="primary" data-apply="${i}" style="margin-top:10px">Apply changes</button></div>`).join('')+'<button id="addSession" style="margin-top:12px">+ Add session</button>';
+document.querySelectorAll('[data-apply]').forEach(b=>b.onclick=()=>{let i=+b.dataset.apply,s=sessionDefs[i],get=k=>document.getElementById(k+i).value,type=get('st'),size=+get('ss'),count=+get('sc'),n=+get('sh'),weight=+get('sw');if(type==='singles')size=1;if(type==='foursomes'&&size!==2){alert('Foursomes requires 2 players per side.');return}if(!Number.isInteger(count)||count<1||count>12||!Number.isInteger(n)||n<1||n>18||!Number.isFinite(weight)||weight<.5||weight*2%1){alert('Enter valid match, hole and point values.');return}let structural=type!==s.type||size!==s.size||n!==s.n;let arr=state.matches[s.id];if((structural||count<arr.length||weight!==s.weight)&&arr.some(m=>m.result||m.scores?.some(r=>Object.values(r).some(Boolean)))&&!confirm('This changes a scored session. Format, size or hole changes clear its scores; reducing matches removes the last matches. Continue?'))return;Object.assign(s,{title:get('sn').trim()||'Session '+(i+1),type,size,count,n,weight});s.format=size+'v'+size+' '+types[type];if(structural)arr.forEach(m=>{delete m.scores;m.result='';});state.matches[s.id]=Array.from({length:count},(_,j)=>arr[j]||blankMatch(s,j+1));save()});
+document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{let i=+b.dataset.remove;if(sessionDefs.length===1){alert('Keep at least one session.');return}if(!confirm('Remove this session and all its scores?'))return;delete state.matches[sessionDefs[i].id];sessionDefs.splice(i,1);save()});
+document.getElementById('addSession').onclick=()=>{let s={id:'session'+Date.now(),title:'Session '+(sessionDefs.length+1),type:'scramble',size:2,count:3,n:9,weight:1,format:'2v2 Scramble'};sessionDefs.push(s);state.matches[s.id]=Array.from({length:s.count},(_,i)=>blankMatch(s,i+1));save()};
+}
+function renderAll(){document.getElementById("dynamicRules").innerHTML=sessionDefs.map(s=>`<div class="card"><h3>${esc(s.title)}</h3><p>${esc(s.format)} · ${s.n} holes · ${s.count*s.weight} points</p><p class="muted">${({fourball:"Lowest individual score on each side counts.",foursomes:"Partners alternate shots with one ball.",scramble:"Choose the best shot and play from there.",singles:"Individual head-to-head match play."})[s.type]}</p></div>`).join("");renderConfig();syncResults();renderScore();renderProjection();renderRoster();renderMatches();renderDashboard();renderEvents()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
+document.getElementById("saveRoster").addEventListener("click",()=>{document.querySelectorAll("[data-player-name]").forEach(el=>state.players[+el.dataset.playerName].name=el.value.trim()||"TBD");document.querySelectorAll("[data-player-team]").forEach(el=>state.players[+el.dataset.playerTeam].team=el.value);state.redName=document.getElementById("redTeamName").value.trim()||"Team Red";state.blueName=document.getElementById("blueTeamName").value.trim()||"Team Blue";save()});
+document.getElementById("addEvent").addEventListener("click",()=>{let name=document.getElementById("eventName").value.trim(),pts=Number(document.getElementById("eventPoints").value),team=document.getElementById("eventWinner").value;if(!name||!Number.isFinite(pts)||pts<0){alert("Add an event name and a valid non-negative point value.");return}state.events.push({name,points:pts,team});document.getElementById("eventName").value="";save()});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Clear all hole scores, match results and side events? Your roster and team assignments will stay.")){Object.keys(state.matches).forEach(k=>state.matches[k].forEach(m=>{m.result="";delete m.scores}));state.events=[];save()}});
+document.getElementById("exportBtn").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="friends-ryder-cup-backup.json";a.click();URL.revokeObjectURL(url)});
+document.getElementById("schedule").innerHTML=[["6:30 AM","Arrival, breakfast & warm-up"],["7:00 AM","Opening ceremony & team photos"],["7:15 AM","Fourball · Holes 1–9"],["9:45 AM","Alternate Shot · Holes 10–18"],["12:15 PM","Lunch & leaderboard update"],["1:00 PM","Scramble · Holes 19–27"],["3:30 PM","Singles · Holes 28–36"],["6:00 PM","Trophy ceremony & dinner"]].map(x=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><strong style="flex:0 0 90px">${x[0]}</strong><span class="muted">${x[1]}</span></div>`).join("");
+renderAll();
+</script>
+</body>
+</html>
